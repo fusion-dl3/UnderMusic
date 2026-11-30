@@ -5,8 +5,9 @@ import * as SecureStore from 'expo-secure-store';
 import { useEffect } from 'react';
 import { Redirect, Tabs, useFocusEffect, useRouter, useSegments } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { BackHandler, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MiniPlayer } from '@/components/MiniPlayer';
 import { useNotificaciones } from '@/context/NotificacionesContext';
 
@@ -23,6 +24,8 @@ function IndicadorActivo() {
 }
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+  const compacto = useWindowDimensions().width < 620;
   const { noLeidas, actualizarContador } = useNotificaciones();
   const [mostrarConfirmacionSalida, setMostrarConfirmacionSalida] = useState(false);
   const [sesionValida, setSesionValida] = useState<boolean | null>(null);
@@ -98,7 +101,9 @@ if (!sesionValida) {
 
   return (
     <View style={styles.container}>
-      <MiniPlayer />
+      <View style={{ paddingTop: compacto ? 0 : insets.top }}>
+        <MiniPlayer />
+      </View>
 
       <View style={styles.tabsContainer}>
         <Tabs
@@ -108,9 +113,9 @@ if (!sesionValida) {
             tabBarStyle: {
               backgroundColor: '#070318',
               borderTopWidth: 0,
-              height: 88,
-              paddingTop: 8,
-              paddingBottom: 8,
+              height: (compacto ? 70 : 88) + insets.bottom,
+              paddingTop: compacto ? 4 : 8,
+              paddingBottom: (compacto ? 4 : 8) + insets.bottom,
               elevation: 0,
             },
 
@@ -142,7 +147,7 @@ if (!sesionValida) {
     <Ionicons
       name={focused ? 'home' : 'home-outline'}
       color={color}
-      size={focused ? 30 : 25}
+      size={compacto ? (focused ? 25 : 22) : (focused ? 30 : 25)}
     />
 
     {noLeidas > 0 && (
@@ -176,7 +181,7 @@ if (!sesionValida) {
                         : 'search-outline'
                     }
                     color={color}
-                    size={focused ? 30 : 25}
+                    size={compacto ? (focused ? 25 : 22) : (focused ? 30 : 25)}
                   />
                 </View>
               ),
@@ -202,7 +207,7 @@ if (!sesionValida) {
                         : 'musical-notes-outline'
                     }
                     color={color}
-                    size={focused ? 30 : 25}
+                    size={compacto ? (focused ? 25 : 22) : (focused ? 30 : 25)}
                   />
                 </View>
               ),
@@ -228,7 +233,7 @@ if (!sesionValida) {
                         : 'person-outline'
                     }
                     color={color}
-                    size={focused ? 30 : 25}
+                    size={compacto ? (focused ? 25 : 22) : (focused ? 30 : 25)}
                   />
                 </View>
               ),

@@ -10,6 +10,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from 'react-native';
 
 import { usePlayer } from '@/context/PlayerContext';
@@ -18,6 +19,9 @@ import { avisarCambioBiblioteca } from '@/context/BibliotecaEventos';
 const API_URL = 'http://192.168.1.13:3000';
 
 export function MiniPlayer() {
+  const { width } = useWindowDimensions();
+  const compacto = width < 620;
+  const horizontalCompacto = compacto && width >= 360;
   const {
     cancionActual,
     reproduciendo,
@@ -103,17 +107,17 @@ export function MiniPlayer() {
   return (
     <View style={styles.container}>
       <Pressable
-        style={styles.content}
+        style={[styles.content, compacto && styles.contentCompacto, horizontalCompacto && styles.contentHorizontal]}
         onPress={abrirReproductor}
       >
         {uriImagen ? (
           <Image
             source={{ uri: uriImagen }}
-            style={styles.cover}
+            style={[styles.cover, compacto && { width: 34, height: 34 }]}
             resizeMode="cover"
           />
         ) : (
-          <View style={styles.coverFallback}>
+          <View style={[styles.coverFallback, compacto && { width: 34, height: 34 }]}>
             <Ionicons
               name="musical-note"
               size={22}
@@ -122,57 +126,57 @@ export function MiniPlayer() {
           </View>
         )}
 
-        <View style={styles.info}>
+        <View style={[styles.info, compacto && styles.infoCompacto, horizontalCompacto && styles.infoHorizontal]}>
           <Text
-            style={styles.title}
+            style={[styles.title, compacto && { fontSize: 13 }]}
             numberOfLines={1}
           >
             {cancionActual.titulo}
           </Text>
 
           <Text
-            style={styles.artist}
+            style={[styles.artist, compacto && { fontSize: 11, marginTop: 1 }]}
             numberOfLines={1}
           >
             {cancionActual.nombreArtista}
           </Text>
         </View>
 
-      <View style={styles.actionsRow}>
+      <View style={[styles.actionsRow, compacto && styles.actionsCompacto, horizontalCompacto && styles.grupoHorizontal]}>
         <Pressable
-          style={[styles.actionButton, styles.queueButton]}
+          style={[styles.actionButton, compacto && styles.actionButtonCompacto, styles.queueButton]}
           accessibilityRole="button"
           accessibilityLabel="Abrir cola de reproducción"
           onPress={(event) => { event.stopPropagation(); abrirVentanaCola(); }}
         >
-          <Ionicons name="list-outline" size={19} color="#FFC477" />
+          <Ionicons name="list-outline" size={compacto ? 16 : 19} color="#FFC477" />
         </Pressable>
         <Pressable
-          style={[styles.actionButton, styles.saveButton]}
+          style={[styles.actionButton, compacto && styles.actionButtonCompacto, styles.saveButton]}
           accessibilityRole="button"
           accessibilityLabel={guardada ? 'Quitar de Guardadas' : 'Guardar canción'}
           disabled={cargando || procesando !== null}
           onPress={(event) => { event.stopPropagation(); void alternarInteraccion('guardadas'); }}
         >
           {procesando === 'guardadas' ? <ActivityIndicator size="small" color="#54E6FF" /> :
-            <Ionicons name={guardada ? 'bookmark' : 'bookmark-outline'} size={19} color={guardada ? '#54E6FF' : '#9FD9E5'} />}
+            <Ionicons name={guardada ? 'bookmark' : 'bookmark-outline'} size={compacto ? 16 : 19} color={guardada ? '#54E6FF' : '#9FD9E5'} />}
         </Pressable>
         <Pressable
-          style={[styles.actionButton, styles.likeButton]}
+          style={[styles.actionButton, compacto && styles.actionButtonCompacto, styles.likeButton]}
           accessibilityRole="button"
           accessibilityLabel={meGusta ? 'Quitar Me gusta' : 'Dar Me gusta'}
           disabled={cargando || procesando !== null}
           onPress={(event) => { event.stopPropagation(); void alternarInteraccion('me-gustas'); }}
         >
           {procesando === 'me-gustas' ? <ActivityIndicator size="small" color="#FF68B7" /> :
-            <Ionicons name={meGusta ? 'heart' : 'heart-outline'} size={20} color={meGusta ? '#FF68B7' : '#E7A1C8'} />}
+            <Ionicons name={meGusta ? 'heart' : 'heart-outline'} size={compacto ? 17 : 20} color={meGusta ? '#FF68B7' : '#E7A1C8'} />}
         </Pressable>
       </View>
 
-        <View style={{ flex: 1 }} pointerEvents="none" />
-        <View style={styles.controls}>
+        {!compacto && <View style={{ flex: 1 }} pointerEvents="none" />}
+        <View style={[styles.controls, compacto && styles.controlsCompacto, horizontalCompacto && styles.grupoHorizontal]}>
           <Pressable
-            style={styles.secondaryButton}
+            style={[styles.secondaryButton, compacto && styles.secondaryButtonCompacto]}
             onPress={(event) => {
               event.stopPropagation();
               reproducirAnterior();
@@ -188,7 +192,7 @@ export function MiniPlayer() {
           </Pressable>
 
           <Pressable
-            style={styles.playButton}
+            style={[styles.playButton, compacto && styles.playButtonCompacto]}
             onPress={(event) => {
               event.stopPropagation();
               alternarReproduccion();
@@ -200,13 +204,13 @@ export function MiniPlayer() {
                   ? 'pause'
                   : 'play'
               }
-              size={21}
+              size={compacto ? 18 : 21}
               color="#FFFFFF"
             />
           </Pressable>
 
           <Pressable
-            style={styles.secondaryButton}
+            style={[styles.secondaryButton, compacto && styles.secondaryButtonCompacto]}
             onPress={(event) => {
               event.stopPropagation();
               reproducirSiguiente();
@@ -222,7 +226,7 @@ export function MiniPlayer() {
           </Pressable>
 
           <Pressable
-            style={styles.closeButton}
+            style={[styles.closeButton, compacto && styles.secondaryButtonCompacto]}
             onPress={(event) => {
               event.stopPropagation();
               cerrarReproductor();
@@ -231,7 +235,7 @@ export function MiniPlayer() {
           >
             <Ionicons
               name="close"
-              size={20}
+              size={compacto ? 17 : 20}
               color="#BDB6C5"
             />
           </Pressable>
@@ -253,6 +257,17 @@ export function MiniPlayer() {
 }
 
 const styles = StyleSheet.create({
+  contentHorizontal: { flexWrap: 'nowrap', paddingHorizontal: 6, minHeight: 52 },
+  infoHorizontal: { flexBasis: 0, flexGrow: 1, maxWidth: '100%', marginLeft: 5, marginRight: 3 },
+  grupoHorizontal: { flexGrow: 0, flexShrink: 0, gap: 3 },
+  contentCompacto: { flexWrap: 'wrap', columnGap: 4, rowGap: 2, paddingVertical: 4, minHeight: 0 },
+  infoCompacto: { maxWidth: '100%', flexBasis: '75%', minWidth: 0 },
+  actionsCompacto: { position: 'relative', left: 0, top: 0, transform: [], gap: 3, flexGrow: 1, justifyContent: 'space-evenly' },
+  controlsCompacto: { flexGrow: 1, justifyContent: 'space-evenly', gap: 2 },
+  actionButtonCompacto: { width: 30, height: 30, borderRadius: 15 },
+  secondaryButtonCompacto: { width: 28, height: 32 },
+  playButtonCompacto: { width: 34, height: 34, borderRadius: 17 },
+
   container: {
     width: '100%',
     backgroundColor: '#0C071C',

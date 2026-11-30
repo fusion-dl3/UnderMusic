@@ -336,7 +336,7 @@ return () => { activo = false; };
                 )}
               </View>
               <View style={styles.datosArtista}>
-                <Text style={styles.nombreArtista} numberOfLines={1}>
+                <Text style={[styles.nombreArtista, anchoPantalla < 620 && { fontSize: 14 }]} numberOfLines={1}>
                   {artista.nombreArtistico || artista.nombreUsuario}
                 </Text>
                 <Text style={styles.detalleArtista} numberOfLines={1}>
@@ -506,27 +506,27 @@ return () => { activo = false; };
             onPress={() => {
               if (cancionActual?.id === cancion.id) abrirReproductor();
             }}
-            style={({ pressed }) => [styles.tarjetaFavorita, pressed && styles.presionado]}
+            style={({ pressed }) => [styles.tarjetaFavorita, anchoPantalla < 620 && styles.tarjetaCompacta, pressed && styles.presionado]}
           >
             {cancion.portadaId && !imagenesConError.includes(cancion.id) ? (
               <Image
                 source={{ uri: `${API_URL}/api/canciones/portadas/${cancion.portadaId}` }}
-                style={styles.portadaFavorita}
+                style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta]}
                 onError={() => setImagenesConError(actual => actual.includes(cancion.id) ? actual : [...actual, cancion.id])}
               />
             ) : cancion.fotoArtista ? (
               <Image
                 source={{ uri: `${API_URL}/api/usuarios/foto-perfil/${cancion.fotoArtista}` }}
-                style={styles.portadaFavorita}
+                style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta]}
               />
             ) : (
-              <View style={[styles.portadaFavorita, styles.portadaVacia]}>
+              <View style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta, styles.portadaVacia]}>
                 <Ionicons name="musical-note" size={26} color="#FF9ACD" />
               </View>
             )}
             <View style={styles.datosArtista}>
-              <Text style={styles.nombreArtista} numberOfLines={1}>{cancion.titulo}</Text>
-              <Text style={styles.detalleFavorita} numberOfLines={1}>{cancion.nombreArtista || 'Artista'}</Text>
+              <Text style={[styles.nombreArtista, anchoPantalla < 620 && { fontSize: 14 }]} numberOfLines={1}>{cancion.titulo}</Text>
+              <Text style={[styles.detalleFavorita, anchoPantalla < 620 && { fontSize: 12 }]} numberOfLines={1}>{cancion.nombreArtista || 'Artista'}</Text>
               <Text style={styles.detalleArtista} numberOfLines={1}>{cancion.generoPrincipal}</Text>
             </View>
             <Pressable
@@ -624,27 +624,27 @@ return () => { activo = false; };
             onPress={() => {
               if (cancionActual?.id === cancion.id) abrirReproductor();
             }}
-            style={({ pressed }) => [styles.tarjetaGuardada, pressed && styles.presionado]}
+            style={({ pressed }) => [styles.tarjetaGuardada, anchoPantalla < 620 && styles.tarjetaCompacta, pressed && styles.presionado]}
           >
             {cancion.portadaId && !imagenesConError.includes(cancion.id) ? (
               <Image
                 source={{ uri: `${API_URL}/api/canciones/portadas/${cancion.portadaId}` }}
-                style={styles.portadaFavorita}
+                style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta]}
                 onError={() => setImagenesConError(actual => actual.includes(cancion.id) ? actual : [...actual, cancion.id])}
               />
             ) : cancion.fotoArtista ? (
               <Image
                 source={{ uri: `${API_URL}/api/usuarios/foto-perfil/${cancion.fotoArtista}` }}
-                style={styles.portadaFavorita}
+                style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta]}
               />
             ) : (
-              <View style={[styles.portadaFavorita, styles.portadaVaciaGuardada]}>
+              <View style={[styles.portadaFavorita, anchoPantalla < 620 && styles.portadaCompacta, styles.portadaVaciaGuardada]}>
                 <Ionicons name="musical-note" size={26} color="#65E3FF" />
               </View>
             )}
             <View style={styles.datosArtista}>
-              <Text style={styles.nombreArtista} numberOfLines={1}>{cancion.titulo}</Text>
-              <Text style={styles.detalleGuardada} numberOfLines={1}>{cancion.nombreArtista || 'Artista'}</Text>
+              <Text style={[styles.nombreArtista, anchoPantalla < 620 && { fontSize: 14 }]} numberOfLines={1}>{cancion.titulo}</Text>
+              <Text style={[styles.detalleGuardada, anchoPantalla < 620 && { fontSize: 12 }]} numberOfLines={1}>{cancion.nombreArtista || 'Artista'}</Text>
               <Text style={styles.detalleArtista} numberOfLines={1}>{cancion.generoPrincipal}</Text>
             </View>
             <Pressable
@@ -694,14 +694,14 @@ return () => { activo = false; };
       style={styles.contenedor}
       resizeMode="cover"
     >
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={anchoPantalla < 620 ? [] : ['top']}>
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.contenido}
+        contentContainerStyle={[styles.contenido, anchoPantalla < 620 && styles.contenidoCompacto]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={[styles.encabezado, { width: anchoPantalla - 56, alignSelf: 'center' }]}>
-          <Text style={styles.titulo}>Mi biblioteca</Text>
+        <View style={[styles.encabezado, { width: anchoPantalla - (anchoPantalla < 620 ? 24 : 56), alignSelf: 'center' }]}>
+          <Text style={[styles.titulo, anchoPantalla < 620 && { fontSize: 24 }]}>Mi biblioteca</Text>
           <View style={styles.iconoEncabezado}>
             <Ionicons name="library-outline" size={34} color="#E15CFF" />
           </View>
@@ -730,7 +730,7 @@ return () => { activo = false; };
         {mostrarArtistas && (
           <View style={styles.seccion}>
             <View style={styles.seccionEncabezado}>
-              <Text style={styles.seccionTitulo}>Artistas seguidos</Text>
+              <Text style={[styles.seccionTitulo, anchoPantalla < 620 && { fontSize: 18 }]}>Artistas seguidos</Text>
               <Ionicons name="people-outline" size={23} color="#DB78FF" />
             </View>
             <Text style={styles.contadorSeccion}>{!cargando && !error ? `${artistas.length} artistas seguidos` : ''}</Text>
@@ -763,7 +763,7 @@ return () => { activo = false; };
         {mostrarGustas && (
           <View style={styles.seccion}>
             <View style={styles.seccionEncabezado}>
-              <Text style={styles.seccionTitulo}>Me gusta</Text>
+              <Text style={[styles.seccionTitulo, anchoPantalla < 620 && { fontSize: 18 }]}>Me gusta</Text>
               <Ionicons name="heart-outline" size={23} color="#FF73BB" />
             </View>
             <Text style={styles.contadorSeccion}>{!cargandoGustas && !errorGustas ? `${cancionesFavoritas.length} canciones con Me gusta` : ''}</Text>
@@ -792,7 +792,7 @@ return () => { activo = false; };
         {mostrarGuardadas && (
           <View style={styles.seccion}>
             <View style={styles.seccionEncabezado}>
-              <Text style={styles.seccionTitulo}>Canciones guardadas</Text>
+              <Text style={[styles.seccionTitulo, anchoPantalla < 620 && { fontSize: 18 }]}>Canciones guardadas</Text>
               <Ionicons name="bookmark-outline" size={23} color="#65E3FF" />
             </View>
             <Text style={styles.contadorSeccion}>{!cargandoGuardadas && !errorGuardadas ? `${cancionesGuardadas.length} canciones guardadas` : ''}</Text>
@@ -845,6 +845,10 @@ return () => { activo = false; };
 }
 
 const styles = StyleSheet.create({
+  contenidoCompacto: { paddingHorizontal: 16, paddingTop: 18 },
+  tarjetaCompacta: { paddingHorizontal: 9, gap: 6, minHeight: 76, paddingVertical: 9 },
+  portadaCompacta: { width: 44, height: 44 },
+
   botonCola: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(183,109,28,0.18)', borderWidth: 1, borderColor: 'rgba(232,166,75,0.65)' },
   toastLayer: { position: 'absolute', top: 12, left: 14, right: 14, alignItems: 'center', zIndex: 100, elevation: 12 },
   toastColaCard: { width: '100%', maxWidth: 600, borderRadius: 20, backgroundColor: '#211527', borderWidth: 1.5, borderColor: 'rgba(232,166,75,0.65)', overflow: 'hidden', elevation: 12 },

@@ -438,13 +438,13 @@ const mensaje = `🎤 Conoce mi perfil artístico: ${nombre} (@${usuario.nombreU
       style={styles.background}
       resizeMode="cover"
     >
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <SafeAreaView style={styles.safeArea} edges={anchoPantalla < 620 ? [] : ['top']}>
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, anchoPantalla < 620 && styles.scrollCompacto]}
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <Text style={styles.headerTitle}>Mi perfil</Text>
+            <Text style={[styles.headerTitle, anchoPantalla < 620 && { fontSize: 26 }]}>Mi perfil</Text>
 
             <View style={styles.headerActions}>
               <Pressable
@@ -566,12 +566,12 @@ const mensaje = `🎤 Conoce mi perfil artístico: ${nombre} (@${usuario.nombreU
                   { clave: 'reproduccionesTotales', etiqueta: 'Reproducciones', icono: 'play-circle-outline', color: '#FF68B7' },
                   { clave: 'cantidadSeguidores', etiqueta: 'Seguidores', icono: 'people-outline', color: '#D69AFF' },
                 ] as const).map((item) => (
-                  <View key={item.clave} style={styles.statCard}>
+                  <View key={item.clave} style={[styles.statCard, anchoPantalla < 620 && { minHeight: 90, paddingHorizontal: 4 }]}>
                     <Ionicons name={item.icono} size={23} color={item.color} />
                     <Text style={styles.statValue}>
                       {estadisticas ? estadisticas[item.clave].toLocaleString('es-CL') : '—'}
                     </Text>
-                    <Text style={styles.statLabel}>{item.etiqueta}</Text>
+                    <Text style={[styles.statLabel, anchoPantalla < 620 && styles.statLabelCompacto]}>{item.etiqueta}</Text>
                   </View>
                 ))}
               </View>
@@ -849,14 +849,14 @@ const mensaje = `🎤 Conoce mi perfil artístico: ${nombre} (@${usuario.nombreU
 
                           <View style={[styles.songInfo, anchoPantalla < 620 && styles.songInfoCompact]}>
                             <Text
-                              style={styles.songTitle}
+                              style={[styles.songTitle, anchoPantalla < 620 && { fontSize: 14 }]}
                               numberOfLines={1}
                             >
                               {cancion.titulo}
                             </Text>
 
                             <Text
-                              style={styles.songGenre}
+                              style={[styles.songGenre, anchoPantalla < 620 && { fontSize: 12 }]}
                               numberOfLines={1}
                             >
                               {cancion.generoPrincipal}
@@ -864,7 +864,7 @@ const mensaje = `🎤 Conoce mi perfil artístico: ${nombre} (@${usuario.nombreU
 
                             {cancion.album ? (
                               <Text
-                                style={styles.songAlbum}
+                                style={[styles.songAlbum, anchoPantalla < 620 && { fontSize: 11 }]}
                                 numberOfLines={1}
                               >
                                 {cancion.album}
@@ -1211,6 +1211,9 @@ function AnimatedStatsBar({ indice }: { indice: number }) {
 }
 
 const styles = StyleSheet.create({
+  scrollCompacto: { paddingHorizontal: 16 },
+  statLabelCompacto: { fontSize: 10 },
+
   colaToastLayer: { position: 'absolute', left: 16, right: 16, zIndex: 100, elevation: 20, alignItems: 'center' },
   colaToastCard: { width: '100%', maxWidth: 600, borderRadius: 19, overflow: 'hidden', backgroundColor: '#25170F', borderWidth: 1, borderColor: 'rgba(232,166,75,0.65)', shadowColor: '#E8A64B', shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
   colaToastMain: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 },
@@ -1752,14 +1755,14 @@ publishSongButtonText: {
   },
 
   songCardCompact: { paddingHorizontal: 9, paddingRight: 66 },
-  songCardTwoRows: { flexWrap: 'wrap', paddingHorizontal: 12, paddingRight: 66, minHeight: 126, alignContent: 'center' },
+  songCardTwoRows: { flexWrap: 'wrap', paddingHorizontal: 12, minHeight: 116, alignContent: 'center' },
   songActionsRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, flexGrow: 0, gap: 8 },
-  songActionsTwoRows: { width: '100%', justifyContent: 'flex-end', marginTop: 10, paddingLeft: 0, paddingRight: 18, gap: 8 },
+  songActionsTwoRows: { width: '100%', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 12, gap: 5 },
   songCoverCompact: { width: 48, height: 48 },
-  songInfoCompact: { minWidth: 0, marginLeft: 10, marginRight: 2, flexShrink: 1 },
-  songActionCompact: { width: 43, height: 43, minWidth: 43, flexBasis: 43, flexGrow: 0, flexShrink: 0, marginLeft: 0, marginRight: 0, borderRadius: 22 },
-  songMetricsDividerCompact: { position: 'absolute', right: 61, top: 36, height: 52, marginLeft: 0, marginRight: 0, transform: [] },
-  songMetricsColumnCompact: { position: 'absolute', right: 6, top: 34, width: 43, transform: [] },
+  songInfoCompact: { minWidth: 0, marginLeft: 10, marginRight: 60, flexShrink: 1 },
+  songActionCompact: { width: 32, height: 32, minWidth: 32, flexBasis: 32, flexGrow: 0, flexShrink: 0, marginLeft: 0, marginRight: 0, borderRadius: 16 },
+  songMetricsDividerCompact: { position: 'absolute', right: 61, top: 13, height: 52, marginLeft: 0, marginRight: 0, transform: [] },
+  songMetricsColumnCompact: { position: 'absolute', right: 6, top: 12, width: 43, transform: [] },
   songOptionsButton: { width: 32, minWidth: 32, flexShrink: 0, height: 42, alignItems: 'center', justifyContent: 'center', marginLeft: 0, marginRight: 0 },
   songMetricsDivider: { width: 1, height: 56, backgroundColor: 'rgba(193,134,241,0.48)', marginLeft: 10, marginRight: 10 },
   songMetricsColumn: { width: 43, flexShrink: 0, justifyContent: 'center', gap: 4 },

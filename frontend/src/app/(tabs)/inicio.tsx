@@ -17,6 +17,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -94,8 +95,9 @@ type EqualizerProps = {
 };
 
 function Equalizer({ animaciones }: EqualizerProps) {
+  const compacto = useWindowDimensions().width < 620;
   return (
-    <View style={styles.equalizer}>
+    <View style={[styles.equalizer, compacto && styles.equalizerCompacto]}>
       {barrasEqualizador.map((barra, indice) => {
         const scaleY = animaciones[indice].interpolate({
           inputRange: [0, 1],
@@ -193,6 +195,7 @@ function BordeLuzAnimado({
 }
 
 export default function InicioScreen() {
+  const compacto = useWindowDimensions().width < 620;
   // Permite abrir Lanzamientos recientes directamente desde Biblioteca.
   const { seccion, solicitud } = useLocalSearchParams<{ seccion?: string; solicitud?: string }>();
   const scrollPrincipalRef = useRef<ScrollView>(null);
@@ -642,11 +645,11 @@ export default function InicioScreen() {
     >
       <SafeAreaView
         style={styles.safeArea}
-        edges={['top']}
+        edges={compacto ? [] : ['top']}
       >
         <ScrollView
           ref={scrollPrincipalRef}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, compacto && styles.scrollCompacto]}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -657,16 +660,16 @@ export default function InicioScreen() {
             />
           }
         >
-          <View style={styles.header}>
-            <Text style={styles.homeHeaderTitle}>Inicio</Text>
+          <View style={[styles.header, compacto && { minHeight: 130 }]}>
+            <Text style={[styles.homeHeaderTitle, compacto && { fontSize: 23, top: 4 }]}>Inicio</Text>
             <Image
               source={require('../../../assets/images/undermusic-logo.png')}
-              style={styles.logo}
+              style={[styles.logo, compacto && { width: 245, height: 118 }]}
               resizeMode="contain"
             />
 
             <Pressable
-              style={styles.notificationButton}
+              style={[styles.notificationButton, compacto && { top: 4 }]}
               accessibilityRole="button"
               accessibilityLabel={`Notificaciones, ${notificacionesNoLeidas} sin leer`}
               onPress={() => router.push('/notificaciones')}
@@ -682,11 +685,11 @@ export default function InicioScreen() {
             </Pressable>
           </View>
 
-          <View style={styles.recientesSeccion}>
-            <View style={styles.recientesEncabezado}>
+          <View style={[styles.recientesSeccion, compacto && { marginBottom: 24 }]}>
+            <View style={[styles.recientesEncabezado, compacto && { marginBottom: 12 }]}>
               <View style={styles.recientesTituloFila}>
                 <Ionicons name="time-outline" size={23} color="#D77CFF" />
-                <Text style={styles.recientesTitulo}>Escuchadas recientemente</Text>
+                <Text style={[styles.recientesTitulo, compacto && { fontSize: 18 }]}>Escuchadas recientemente</Text>
               </View>
               <Text style={styles.recientesSubtitulo}>
                 Tus últimas canciones escuchadas
@@ -723,7 +726,7 @@ export default function InicioScreen() {
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.recientesCarrusel}
+                contentContainerStyle={[styles.recientesCarrusel, compacto && { gap: 12 }]}
                 nestedScrollEnabled
               >
                 {cancionesRecientes.map((cancion) => {
@@ -735,9 +738,9 @@ export default function InicioScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`Abrir reproductor de ${cancion.titulo}`}
                       onPress={() => abrirReciente(cancion)}
-                      style={styles.recienteTarjeta}
+                      style={[styles.recienteTarjeta, compacto && { width: 128 }]}
                     >
-                      <View style={styles.recientePortadaContenedor}>
+                      <View style={[styles.recientePortadaContenedor, compacto && { width: 128, height: 128, borderRadius: 15 }]}>
                         {cancion.portadaId && !imagenesConError.includes(cancion.id) ? (
                           <Image
                             source={{
@@ -773,7 +776,7 @@ export default function InicioScreen() {
                           accessibilityRole="button"
                           accessibilityLabel={`${estaSonando ? 'Pausar' : 'Reproducir'} ${cancion.titulo}`}
                           onPress={() => pulsarPlayReciente(cancion)}
-                          style={styles.recienteBotonPlay}
+                          style={[styles.recienteBotonPlay, compacto && { width: 36, height: 36, right: 7, bottom: 7 }]}
                         >
                           <Ionicons
                             name={estaSonando ? 'pause' : 'play'}
@@ -782,7 +785,7 @@ export default function InicioScreen() {
                           />
                         </Pressable>
                       </View>
-                      <Text style={styles.recienteNombre} numberOfLines={1}>
+                      <Text style={[styles.recienteNombre, compacto && { fontSize: 14, marginTop: 7 }]} numberOfLines={1}>
                         {cancion.titulo}
                       </Text>
                       <Text style={styles.recienteArtista} numberOfLines={1}>
@@ -795,10 +798,10 @@ export default function InicioScreen() {
             )}
           </View>
 
-          <View style={styles.titleContainer}>
+          <View style={[styles.titleContainer, compacto && { marginBottom: 12 }]}>
             <View style={styles.recientesTituloFila}>
               <Ionicons name="sparkles-outline" size={23} color="#D77CFF" />
-              <Text style={styles.title}>Artistas destacados</Text>
+              <Text style={[styles.title, compacto && { fontSize: 18 }]}>Artistas destacados</Text>
             </View>
 
             <Text style={styles.subtitle}>
@@ -806,7 +809,7 @@ export default function InicioScreen() {
             </Text>
           </View>
 
-          <View style={styles.artistList}>
+          <View style={[styles.artistList, compacto && { gap: 14 }]}>
             {cargandoDestacados ? (
               <View style={styles.destacadosEstado}>
                 <ActivityIndicator size="large" color="#D77CFF" />
@@ -850,14 +853,14 @@ export default function InicioScreen() {
                         ] as [string, string]}
                         start={{ x: 0, y: 0.5 }}
                         end={{ x: 1, y: 0.5 }}
-                        style={styles.cardBackground}
+                        style={[styles.cardBackground, compacto && styles.cardBackgroundCompacto]}
                       >
                         {mostrarFoto ? (
                           <Image
                             source={{
                               uri: `${API_URL}/api/usuarios/foto-perfil/${artista.fotoPerfil}`,
                             }}
-                            style={styles.artistImage}
+                            style={[styles.artistImage, compacto && styles.artistImageCompacto]}
                             resizeMode="cover"
                             onError={() =>
                               setFotosDestacadosConError((actual) =>
@@ -868,19 +871,19 @@ export default function InicioScreen() {
                             }
                           />
                         ) : (
-                          <View style={[styles.artistImage, styles.artistImagePlaceholder]}>
+                          <View style={[styles.artistImage, compacto && styles.artistImageCompacto, styles.artistImagePlaceholder]}>
                             <Ionicons name="person" size={40} color="#FFFFFF" />
                           </View>
                         )}
 
-                        <View style={styles.artistInfo}>
-                          <Text style={styles.artistName} numberOfLines={1}>
+                        <View style={[styles.artistInfo, compacto && styles.artistInfoCompacto]}>
+                          <Text style={[styles.artistName, compacto && styles.artistNameCompacto]} numberOfLines={1}>
                             {artista.nombreArtistico || artista.nombreUsuario}
                           </Text>
-                          <Text style={styles.artistGenre} numberOfLines={1}>
+                          <Text style={[styles.artistGenre, compacto && styles.artistGenreCompacto]} numberOfLines={1}>
                             {artista.generoPrincipal || 'Artista musical'}
                           </Text>
-                          <Text style={styles.artistLocation} numberOfLines={1}>
+                          <Text style={[styles.artistLocation, compacto && styles.artistLocationCompacto]} numberOfLines={1}>
                             {artista.ubicacion?.comuna || 'Ubicación no disponible'}
                           </Text>
                         </View>
@@ -898,10 +901,11 @@ export default function InicioScreen() {
                           }
                           style={({ pressed }) => [
                             styles.profileButton,
+                            compacto && styles.profileButtonCompacto,
                             pressed && styles.profileButtonPressed,
                           ]}
                         >
-                          <Text style={styles.profileButtonText}>Ver perfil</Text>
+                          <Text style={[styles.profileButtonText, compacto && styles.profileButtonTextCompacto]}>Ver perfil</Text>
                         </Pressable>
                       </LinearGradient>
                     </View>
@@ -910,17 +914,17 @@ export default function InicioScreen() {
               })
             )}
           </View>
-          <View style={[styles.titleContainer, styles.seccionPosterior]}>
+          <View style={[styles.titleContainer, styles.seccionPosterior, compacto && { marginTop: 24 }]}>
             <View style={styles.recientesTituloFila}>
               <Ionicons name="trending-up-outline" size={23} color="#D77CFF" />
-              <Text style={styles.title}>Artistas recomendados</Text>
+              <Text style={[styles.title, compacto && { fontSize: 18 }]}>Artistas recomendados</Text>
             </View>
             <Text style={styles.subtitle}>
               Descubre artistas que están ganando impulso
             </Text>
           </View>
 
-          <View style={styles.artistList}>
+          <View style={[styles.artistList, compacto && { gap: 14 }]}>
             {cargandoRecomendados ? (
               <View style={styles.destacadosEstado}>
                 <ActivityIndicator size="large" color="#D77CFF" />
@@ -964,14 +968,14 @@ export default function InicioScreen() {
                         ] as [string, string]}
                         start={{ x: 0, y: 0.5 }}
                         end={{ x: 1, y: 0.5 }}
-                        style={styles.cardBackground}
+                        style={[styles.cardBackground, compacto && styles.cardBackgroundCompacto]}
                       >
                         {mostrarFoto ? (
                           <Image
                             source={{
                               uri: `${API_URL}/api/usuarios/foto-perfil/${artista.fotoPerfil}`,
                             }}
-                            style={styles.artistImage}
+                            style={[styles.artistImage, compacto && styles.artistImageCompacto]}
                             resizeMode="cover"
                             onError={() =>
                               setFotosRecomendadosConError((actual) =>
@@ -982,19 +986,19 @@ export default function InicioScreen() {
                             }
                           />
                         ) : (
-                          <View style={[styles.artistImage, styles.artistImagePlaceholder]}>
+                          <View style={[styles.artistImage, compacto && styles.artistImageCompacto, styles.artistImagePlaceholder]}>
                             <Ionicons name="person" size={40} color="#FFFFFF" />
                           </View>
                         )}
 
-                        <View style={styles.artistInfo}>
-                          <Text style={styles.artistName} numberOfLines={1}>
+                        <View style={[styles.artistInfo, compacto && styles.artistInfoCompacto]}>
+                          <Text style={[styles.artistName, compacto && styles.artistNameCompacto]} numberOfLines={1}>
                             {artista.nombreArtistico || artista.nombreUsuario}
                           </Text>
-                          <Text style={styles.artistGenre} numberOfLines={1}>
+                          <Text style={[styles.artistGenre, compacto && styles.artistGenreCompacto]} numberOfLines={1}>
                             {artista.generoPrincipal || 'Artista musical'}
                           </Text>
-                          <Text style={styles.artistLocation} numberOfLines={1}>
+                          <Text style={[styles.artistLocation, compacto && styles.artistLocationCompacto]} numberOfLines={1}>
                             {artista.ubicacion?.comuna || 'Ubicación no disponible'}
                           </Text>
                         </View>
@@ -1012,10 +1016,11 @@ export default function InicioScreen() {
                           }
                           style={({ pressed }) => [
                             styles.profileButton,
+                            compacto && styles.profileButtonCompacto,
                             pressed && styles.profileButtonPressed,
                           ]}
                         >
-                          <Text style={styles.profileButtonText}>Ver perfil</Text>
+                          <Text style={[styles.profileButtonText, compacto && styles.profileButtonTextCompacto]}>Ver perfil</Text>
                         </Pressable>
                       </LinearGradient>
                     </View>
@@ -1026,16 +1031,16 @@ export default function InicioScreen() {
           </View>
 
           <View
-            style={[styles.recientesSeccion, { marginTop: 38 }]}
+            style={[styles.recientesSeccion, { marginTop: compacto ? 24 : 38 }]}
             onLayout={(evento) => {
               posicionLanzamientosRef.current = evento.nativeEvent.layout.y;
               desplazarALanzamientos();
             }}
           >
-            <View style={styles.recientesEncabezado}>
+            <View style={[styles.recientesEncabezado, compacto && { marginBottom: 12 }]}>
               <View style={styles.recientesTituloFila}>
                 <Ionicons name="radio-outline" size={23} color="#D77CFF" />
-                <Text style={styles.recientesTitulo}>Lanzamientos recientes</Text>
+                <Text style={[styles.recientesTitulo, compacto && { fontSize: 18 }]}>Lanzamientos recientes</Text>
               </View>
               <Text style={styles.recientesSubtitulo}>
                 Nuevas canciones para descubrir
@@ -1072,7 +1077,7 @@ export default function InicioScreen() {
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.recientesCarrusel}
+                contentContainerStyle={[styles.recientesCarrusel, compacto && { gap: 12 }]}
                 nestedScrollEnabled
               >
                 {lanzamientos.map((cancion) => {
@@ -1084,9 +1089,9 @@ export default function InicioScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`Abrir reproductor de ${cancion.titulo}`}
                       onPress={() => abrirLanzamiento(cancion)}
-                      style={styles.recienteTarjeta}
+                      style={[styles.recienteTarjeta, compacto && { width: 128 }]}
                     >
-                      <View style={styles.recientePortadaContenedor}>
+                      <View style={[styles.recientePortadaContenedor, compacto && { width: 128, height: 128, borderRadius: 15 }]}>
                         {cancion.portadaId && !imagenesLanzamientosConError.includes(cancion.id) ? (
                           <Image
                             source={{
@@ -1122,7 +1127,7 @@ export default function InicioScreen() {
                           accessibilityRole="button"
                           accessibilityLabel={`${estaSonando ? 'Pausar' : 'Reproducir'} ${cancion.titulo}`}
                           onPress={() => pulsarPlayLanzamiento(cancion)}
-                          style={styles.recienteBotonPlay}
+                          style={[styles.recienteBotonPlay, compacto && { width: 36, height: 36, right: 7, bottom: 7 }]}
                         >
                           <Ionicons
                             name={estaSonando ? 'pause' : 'play'}
@@ -1131,7 +1136,7 @@ export default function InicioScreen() {
                           />
                         </Pressable>
                       </View>
-                      <Text style={styles.recienteNombre} numberOfLines={1}>
+                      <Text style={[styles.recienteNombre, compacto && { fontSize: 14, marginTop: 7 }]} numberOfLines={1}>
                         {cancion.titulo}
                       </Text>
                       <Text style={styles.recienteArtista} numberOfLines={1}>
@@ -1147,12 +1152,12 @@ export default function InicioScreen() {
           <View style={[styles.titleContainer, styles.seccionPosterior, { marginTop: 12 }]}>
             <View style={styles.recientesTituloFila}>
               <Ionicons name="location-outline" size={23} color="#D77CFF" />
-              <Text style={styles.title}>Cerca de ti</Text>
+              <Text style={[styles.title, compacto && { fontSize: 18 }]}>Cerca de ti</Text>
             </View>
             <Text style={styles.subtitle}>Descubre artistas de tu zona</Text>
           </View>
 
-          <View style={styles.artistList}>
+          <View style={[styles.artistList, compacto && { gap: 14 }]}>
             {cargandoCercanos ? (
               <View style={styles.destacadosEstado}>
                 <ActivityIndicator size="large" color="#D77CFF" />
@@ -1192,30 +1197,30 @@ export default function InicioScreen() {
                         colors={[`${colores[0]}55`, `${colores[1]}50`] as [string, string]}
                         start={{ x: 0, y: 0.5 }}
                         end={{ x: 1, y: 0.5 }}
-                        style={styles.cardBackground}
+                        style={[styles.cardBackground, compacto && styles.cardBackgroundCompacto]}
                       >
                         {mostrarFoto ? (
                           <Image
                             source={{ uri: `${API_URL}/api/usuarios/foto-perfil/${artista.fotoPerfil}` }}
-                            style={styles.artistImage}
+                            style={[styles.artistImage, compacto && styles.artistImageCompacto]}
                             resizeMode="cover"
                             onError={() => setFotosCercanosConError((actual) =>
                               actual.includes(artista.usuarioId) ? actual : [...actual, artista.usuarioId]
                             )}
                           />
                         ) : (
-                          <View style={[styles.artistImage, styles.artistImagePlaceholder]}>
+                          <View style={[styles.artistImage, compacto && styles.artistImageCompacto, styles.artistImagePlaceholder]}>
                             <Ionicons name="person" size={40} color="#FFFFFF" />
                           </View>
                         )}
-                        <View style={styles.artistInfo}>
-                          <Text style={styles.artistName} numberOfLines={1}>
+                        <View style={[styles.artistInfo, compacto && styles.artistInfoCompacto]}>
+                          <Text style={[styles.artistName, compacto && styles.artistNameCompacto]} numberOfLines={1}>
                             {artista.nombreArtistico || artista.nombreUsuario}
                           </Text>
-                          <Text style={styles.artistGenre} numberOfLines={1}>
+                          <Text style={[styles.artistGenre, compacto && styles.artistGenreCompacto]} numberOfLines={1}>
                             {artista.generoPrincipal || 'Artista musical'}
                           </Text>
-                          <Text style={styles.artistLocation} numberOfLines={1}>
+                          <Text style={[styles.artistLocation, compacto && styles.artistLocationCompacto]} numberOfLines={1}>
                             {artista.ubicacion?.comuna || 'Ubicación no disponible'}
                           </Text>
                         </View>
@@ -1229,10 +1234,11 @@ export default function InicioScreen() {
                           })}
                           style={({ pressed }) => [
                             styles.profileButton,
+                            compacto && styles.profileButtonCompacto,
                             pressed && styles.profileButtonPressed,
                           ]}
                         >
-                          <Text style={styles.profileButtonText}>Ver perfil</Text>
+                          <Text style={[styles.profileButtonText, compacto && styles.profileButtonTextCompacto]}>Ver perfil</Text>
                         </Pressable>
                       </LinearGradient>
                     </View>
@@ -1248,6 +1254,17 @@ export default function InicioScreen() {
 }
 
 const styles = StyleSheet.create({
+  scrollCompacto: { paddingHorizontal: 16 },
+  cardBackgroundCompacto: { minHeight: 110, paddingHorizontal: 10, paddingVertical: 10 },
+  artistImageCompacto: { width: 54, height: 54 },
+  artistInfoCompacto: { marginLeft: 10, minWidth: 0, paddingRight: 60 },
+  artistNameCompacto: { fontSize: 16 },
+  artistGenreCompacto: { fontSize: 13 },
+  artistLocationCompacto: { fontSize: 13 },
+  equalizerCompacto: { right: 10, top: 10, gap: 2, transform: [{ scale: 0.8 }] },
+  profileButtonCompacto: { minWidth: 96, height: 34, paddingHorizontal: 12, right: 10, bottom: 9 },
+  profileButtonTextCompacto: { fontSize: 14 },
+
   recientesSeccion: {
     marginTop: 2,
     marginBottom: 38,

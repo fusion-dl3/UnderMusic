@@ -1147,9 +1147,7 @@ const mensaje = `🎵 ¡Escucha "${cancion.titulo}" de ${nombreArtista} en Under
                                 `${API_URL}/api/canciones/` +
                                 `portadas/${cancion.portadaId}`,
                             }}
-                            style={
-                              styles.songCover
-                            }
+                            style={[styles.songCover, anchoPantalla < 700 && styles.songCoverCompact]}
                             resizeMode="cover"
                           />
                         ) : artista.fotoPerfil ? (
@@ -1159,16 +1157,12 @@ const mensaje = `🎵 ¡Escucha "${cancion.titulo}" de ${nombreArtista} en Under
                                 `${API_URL}/api/usuarios/` +
                                 `foto-perfil/${artista.fotoPerfil}`,
                             }}
-                            style={
-                              styles.songCover
-                            }
+                            style={[styles.songCover, anchoPantalla < 700 && styles.songCoverCompact]}
                             resizeMode="cover"
                           />
                         ) : (
                           <View
-                            style={
-                              styles.songCoverPlaceholder
-                            }
+                            style={[styles.songCoverPlaceholder, anchoPantalla < 700 && styles.songCoverCompact]}
                           >
                             <Ionicons
                               name="musical-note"
@@ -1179,9 +1173,7 @@ const mensaje = `🎵 ¡Escucha "${cancion.titulo}" de ${nombreArtista} en Under
                         )}
 
                         <View
-                          style={
-                            styles.songInfo
-                          }
+                          style={[styles.songInfo, anchoPantalla < 700 && styles.songInfoCompact]}
                         >
                           <Text
                             style={
@@ -1281,9 +1273,7 @@ const mensaje = `🎵 ¡Escucha "${cancion.titulo}" de ${nombreArtista} en Under
                         </Pressable>
 
                         <Pressable
-                          style={
-                            styles.songPlayButton
-                          }
+                          style={[styles.songPlayButton, anchoPantalla < 700 && styles.songActionCompact]}
                           disabled={
                             esVistaPrevia || !cancion.audioId
                           }
@@ -2027,11 +2017,13 @@ header: {
   },
 
   songCardOuter: { width: '100%' },
-  songCardCompact: { flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10, paddingRight: 71 },
-  songActionsCompact: { width: '100%', justifyContent: 'flex-start', gap: 8, marginRight: -84 },
-  songActionCompact: { marginLeft: 0, marginRight: 0 },
-  songMetricsDividerCompact: { position: 'absolute', right: 56, top: 17, height: 52, marginLeft: 0, marginRight: 0 },
-  songMetricsColumnCompact: { position: 'absolute', right: 4, top: 15, width: 47 },
+  songCardCompact: { flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
+  songActionsCompact: { width: '100%', justifyContent: 'space-between', flexWrap: 'wrap', gap: 5, transform: [] },
+  songActionCompact: { width: 34, height: 34, borderRadius: 17, marginLeft: 0, marginRight: 0, flexShrink: 0 },
+  songInfoCompact: { minWidth: 0, marginRight: 60 },
+  songCoverCompact: { width: 48, height: 48 },
+  songMetricsDividerCompact: { position: 'absolute', right: 56, top: 13, height: 52, marginLeft: 0, marginRight: 0, transform: [] },
+  songMetricsColumnCompact: { position: 'absolute', right: 4, top: 12, width: 47, transform: [] },
   songSortRow: { flexDirection: 'row', gap: 9, marginBottom: 14, flexWrap: 'wrap' },
   songSortButton: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(167,106,215,0.48)', backgroundColor: 'rgba(54,23,84,0.65)' },
   songSortActive: { borderColor: '#D69AFF', backgroundColor: 'rgba(120,48,174,0.8)' },

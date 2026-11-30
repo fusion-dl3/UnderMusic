@@ -15,6 +15,7 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -62,6 +63,7 @@ const COLORES = {
 
 export default function BusquedaScreen() {
   const router = useRouter();
+  const compacto = useWindowDimensions().width < 620;
   const solicitudActual = useRef(0);
 
   const [nombre, setNombre] = useState('');
@@ -397,7 +399,7 @@ export default function BusquedaScreen() {
     >
       <SafeAreaView style={styles.safeArea} edges={['top']}>
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, compacto && styles.scrollCompacto]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
@@ -559,7 +561,7 @@ export default function BusquedaScreen() {
           </Pressable>
 
           {busquedaRealizada && (
-            <View style={styles.resultsSection}>
+            <View style={[styles.resultsSection, compacto && styles.resultadosCompactos]}>
               <Text style={styles.sectionTitle}>
                 {tipoBusqueda === 'explorar' ? `Artistas de ${generoExplorado}` : 'Resultados'}
               </Text>
@@ -590,7 +592,7 @@ export default function BusquedaScreen() {
                   {artistas.map((artista) => (
                     <Pressable
                       key={artista.usuarioId}
-                      style={styles.artistCard}
+                      style={[styles.artistCard, compacto && styles.cardCompacta]}
                       onPress={() =>
                         router.push({
                           pathname: '/artista/[usuarioId]',
@@ -600,7 +602,7 @@ export default function BusquedaScreen() {
                         })
                       }
                     >
-                      <View style={styles.artistAvatar}>
+                      <View style={[styles.artistAvatar, compacto && styles.avatarCompacto]}>
   {artista.fotoPerfil ? (
     <Image
       source={{
@@ -620,25 +622,25 @@ export default function BusquedaScreen() {
 
                       <View style={styles.artistInfo}>
                         <Text
-                          style={styles.artistName}
+                          style={[styles.artistName, compacto && styles.nombreCompacto]}
                           numberOfLines={1}
                         >
                           {artista.nombreArtistico}
                         </Text>
 
                         <Text
-                          style={styles.artistUsername}
+                          style={[styles.artistUsername, compacto && styles.usuarioCompacto]}
                           numberOfLines={1}
                         >
                           @{artista.nombreUsuario}
                         </Text>
 
-                        <Text style={styles.artistGenre}>
+                        <Text style={[styles.artistGenre, compacto && styles.generoCompacto]}>
                           {artista.generoPrincipal}
                         </Text>
 
                         <Text
-                          style={styles.artistLocation}
+                          style={[styles.artistLocation, compacto && styles.ubicacionCompacta]}
                           numberOfLines={2}
                         >
                           <Ionicons
@@ -667,7 +669,7 @@ export default function BusquedaScreen() {
             </View>
           )}
 
-          <View style={styles.genreSection}>
+          <View style={[styles.genreSection, compacto && styles.seccionCompacta]}>
             <Text style={styles.sectionTitle}>
               Explorar por género
             </Text>
@@ -773,6 +775,15 @@ export default function BusquedaScreen() {
 }
 
 const styles = StyleSheet.create({
+  scrollCompacto: { paddingHorizontal: 16, paddingTop: 18 },
+  cardCompacta: { padding: 10, marginBottom: 10, borderRadius: 15 },
+  avatarCompacto: { width: 48, height: 48, marginRight: 10, borderRadius: 12 },
+  nombreCompacto: { fontSize: 15 },
+  usuarioCompacto: { fontSize: 12, marginTop: 1 },
+  generoCompacto: { fontSize: 13, marginTop: 3 },
+  ubicacionCompacta: { fontSize: 11, marginTop: 3 },
+  resultadosCompactos: { marginTop: 24 },
+  seccionCompacta: { marginTop: 28 },
   background: {
     flex: 1,
     backgroundColor: '#020106',
