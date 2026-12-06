@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MiniPlayer } from '@/components/MiniPlayer';
@@ -39,7 +40,7 @@ import {
 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 type ArtistaPublico = {
   usuarioId: string;

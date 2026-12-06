@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import {
   createContext,
   ReactNode,
@@ -15,7 +16,7 @@ import {
 } from 'expo-audio';
 import * as SecureStore from 'expo-secure-store';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 const SEGUNDOS_MINIMOS_ESCUCHA = 30;
 
 export type CancionReproductor = {

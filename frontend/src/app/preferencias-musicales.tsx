@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -86,7 +87,7 @@ export default function PreferenciasMusicalesScreen() {
       }
 
       const respuesta = await fetch(
-        'http://192.168.1.13:3000/api/usuarios/me/preferencias-musicales',
+        `${API_BASE_URL}/api/usuarios/me/preferencias-musicales`,
         {
           method: 'PATCH',
           headers: {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import {
   useCallback,
   useEffect,
@@ -31,7 +32,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePlayer } from '@/context/PlayerContext';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 function formatearTiempo(segundos: number) {
   if (

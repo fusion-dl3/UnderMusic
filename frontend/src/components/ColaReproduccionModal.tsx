@@ -1,10 +1,11 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePlayer, type CancionReproductor } from '@/context/PlayerContext';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 function PortadaCancion({ cancion }: { cancion: CancionReproductor }) {
   const uri = cancion.portadaId

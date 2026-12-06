@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useNavigation } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
@@ -160,7 +161,7 @@ export default function EditarPerfilArtistaScreen() {
       }
 
       const respuesta = await fetch(
-        'http://192.168.1.13:3000/api/perfiles-artista/me',
+        `${API_BASE_URL}/api/perfiles-artista/me`,
         {
           method: 'GET',
           headers: {
@@ -374,7 +375,7 @@ export default function EditarPerfilArtistaScreen() {
       }
 
       const respuesta = await fetch(
-        'http://192.168.1.13:3000/api/perfiles-artista/me',
+        `${API_BASE_URL}/api/perfiles-artista/me`,
         {
           method: 'PATCH',
           headers: {

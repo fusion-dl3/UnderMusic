@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as SecureStore from 'expo-secure-store';
 import { router } from 'expo-router';
@@ -36,7 +37,7 @@ export default function HomeScreen() {
           return;
         }
 
-        const respuesta = await fetch('http://192.168.1.13:3000/api/usuarios/me', {
+        const respuesta = await fetch(`${API_BASE_URL}/api/usuarios/me`, {
           method: 'GET',
           headers: { Authorization: `Bearer ${token}`, },
           signal: controlador.signal,

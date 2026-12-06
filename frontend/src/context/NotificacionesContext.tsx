@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 
 import * as SecureStore from 'expo-secure-store';
 import {
@@ -9,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 type NotificacionesContextType = {
   noLeidas: number;

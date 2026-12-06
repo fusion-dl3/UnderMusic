@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as SecureStore from 'expo-secure-store';
@@ -18,7 +19,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 type FiltroBiblioteca = 'todos' | 'artistas' | 'gustas' | 'guardadas';
 

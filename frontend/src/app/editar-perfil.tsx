@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useNavigation } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
@@ -83,7 +84,7 @@ const [modalSalirVisible, setModalSalirVisible] = useState(false);
       }
 
       const respuesta = await fetch(
-        'http://192.168.1.13:3000/api/usuarios/me',
+        `${API_BASE_URL}/api/usuarios/me`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -263,7 +264,7 @@ const descartarCambios = () => {
     }
 
     const respuestaPerfil = await fetch(
-      'http://192.168.1.13:3000/api/usuarios/me/perfil',
+      `${API_BASE_URL}/api/usuarios/me/perfil`,
       {
         method: 'PATCH',
         headers: {
@@ -316,7 +317,7 @@ const descartarCambios = () => {
       const archivoFoto = new File(fotoPerfilTemporal);
 
       const resultadoFoto = await archivoFoto.upload(
-        'http://192.168.1.13:3000/api/usuarios/me/foto-perfil',
+        `${API_BASE_URL}/api/usuarios/me/foto-perfil`,
         {
           httpMethod: 'PATCH',
           uploadType: UploadType.MULTIPART,
@@ -523,7 +524,7 @@ const descartarCambios = () => {
 ) : usuarioOriginal?.fotoPerfil ? (
   <Image
     source={{
-      uri: `http://192.168.1.13:3000/api/usuarios/foto-perfil/${usuarioOriginal.fotoPerfil}`,
+      uri: `${API_BASE_URL}/api/usuarios/foto-perfil/${usuarioOriginal.fotoPerfil}`,
     }}
     style={styles.avatarImage}
     resizeMode="cover"

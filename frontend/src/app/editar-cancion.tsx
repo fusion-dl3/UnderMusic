@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as ImagePicker from 'expo-image-picker';
@@ -9,7 +10,7 @@ import { ActivityIndicator, Image, Modal, Pressable, ScrollView, StyleSheet, Tex
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GENEROS_MUSICALES, GeneroMusical } from '../constants/generos';
 
-const API = 'http://192.168.1.13:3000/api';
+const API = `${API_BASE_URL}/api`;
 const MAX_PORTADA = 5 * 1024 * 1024;
 
 type Cancion = {

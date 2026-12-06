@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -26,7 +27,7 @@ import {
 } from '../../constants/ubicaciones';
 import { GENEROS_MUSICALES } from '../../constants/generos';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 type TipoSelector = 'pais' | 'region' | 'comuna' | 'genero';
 

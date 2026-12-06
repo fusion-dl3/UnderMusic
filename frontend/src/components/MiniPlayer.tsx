@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
@@ -16,7 +17,7 @@ import {
 import { usePlayer } from '@/context/PlayerContext';
 import { avisarCambioBiblioteca } from '@/context/BibliotecaEventos';
 
-const API_URL = 'http://192.168.1.13:3000';
+const API_URL = API_BASE_URL;
 
 export function MiniPlayer() {
   const { width } = useWindowDimensions();

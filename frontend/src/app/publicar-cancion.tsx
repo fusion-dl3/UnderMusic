@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
@@ -390,7 +391,7 @@ export default function PublicarCancionScreen() {
 
       const respuesta =
         await archivoAudio.upload(
-          'http://192.168.1.13:3000/api/canciones',
+          `${API_BASE_URL}/api/canciones`,
           {
             httpMethod: 'POST',
             uploadType: UploadType.MULTIPART,
@@ -479,7 +480,7 @@ export default function PublicarCancionScreen() {
 
       const respuestaPortada =
         await portada.upload(
-          `http://192.168.1.13:3000/api/canciones/${cancionId}/portada`,
+          `${API_BASE_URL}/api/canciones/${cancionId}/portada`,
           {
             httpMethod: 'PATCH',
             uploadType: UploadType.MULTIPART,

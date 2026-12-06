@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/constants/api';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
@@ -6,7 +7,7 @@ import { ActivityIndicator, ImageBackground, Modal, Pressable, ScrollView, Style
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePlayer } from '@/context/PlayerContext';
 
-const API = 'http://192.168.1.13:3000/api/usuarios';
+const API = `${API_BASE_URL}/api/usuarios`;
 type Panel = 'correo' | 'password' | null;
 type Dialogo = { titulo: string; mensaje: string; accion?: 'logout' } | null;
 export default function ConfiguracionCuenta() {
