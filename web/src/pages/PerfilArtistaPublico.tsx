@@ -280,7 +280,7 @@ function renderizarMenuCompartir(id: string) {
     : accionRestringida === 'guardar'
       ? 'Para guardar canciones en tu biblioteca, necesitas utilizar la aplicación UnderMusic para Android.'
       : accionRestringida === 'cola'
-        ? 'Para añadir canciones a la cola de reproducción, necesitas utilizar la aplicación UnderMusic para Android cuando esta función esté disponible.'
+        ? 'Para añadir canciones a la cola de reproducción, necesitas utilizar la aplicación UnderMusic para Android.'
         : 'Para dar Me gusta a las canciones, necesitas utilizar la aplicación UnderMusic para Android.'
 
   return (
@@ -505,7 +505,7 @@ function renderizarMenuCompartir(id: string) {
             <h2 id="perfil-descarga-titulo">¡Lleva la música contigo!</h2>
             <p>{mensajeRestringido}</p>
             <Link to="/descargar" className="perfil-descarga-enlace">Descargar UnderMusic</Link>
-            <small>Próximamente disponible para Android</small>
+            <small>Disponible para Android</small>
           </section>
         </div>
       )}

@@ -377,3 +377,30 @@
     animation: none;
   }
 }
+
+/* Boton de descarga e instrucciones de instalacion */
+
+a.um-download-android {
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.um-download-android:hover {
+  color: #ffffff;
+  box-shadow: 0 0 38px rgba(141, 50, 255, 0.55);
+}
+
+a.um-download-android:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+.um-download-install {
+  max-width: 480px;
+  margin: 4px auto 0;
+  color: #b8accf;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}

@@ -544,7 +544,7 @@ async function reiniciarCancion() {
             </Link>
 
             <span className="um-player-modal-note">
-              Próximamente disponible para Android
+              Disponible para Android
             </span>
           </div>
         </div>

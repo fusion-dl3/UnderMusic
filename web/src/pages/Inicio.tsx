@@ -42,7 +42,7 @@ export default function Inicio() {
         </Link>
 
         <span className="um-home-availability">
-          UnderMusic está en desarrollo · Próximamente disponible para Android
+          UnderMusic v1.0.0-beta · Disponible para Android
         </span>
       </section>
     </main>

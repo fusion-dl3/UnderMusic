@@ -11,6 +11,7 @@ import {
   Guitar,
   Sparkles,
   Smartphone,
+  Download,
   Heart,
 } from 'lucide-react'
 
@@ -39,14 +40,22 @@ export default function Descargar() {
           personas que viven la música como tú.
         </p>
 
-        <div className="um-download-android">
+        <a
+          className="um-download-android"
+          href="https://github.com/fusion-dl3/UnderMusic/releases/download/v1.0.0-beta/UnderMusic.apk"
+        >
           <Smartphone size={22} />
-          <span>Próximamente para Android</span>
-        </div>
+          <span>Descargar UnderMusic</span>
+          <Download size={20} />
+        </a>
 
         <p className="um-download-status">
-          Estamos trabajando para llevar UnderMusic
-          a tus manos.
+          Android · v1.0.0-beta · 111 MB
+        </p>
+
+        <p className="um-download-install">
+          Abre el archivo APK descargado y autoriza la
+          instalación desde tu navegador si Android lo solicita.
         </p>
       </section>
 
